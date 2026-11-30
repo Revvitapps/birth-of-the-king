@@ -58,7 +58,9 @@ def back_cta():
 <div class="cb-foot">© 2026 Beyond the Manger</div></div>'''
 
 # 32 slots on 4 sheets
-fronts = [front_cover(), front_howto()] + [front_day(d) for d in DAYS] + [front_names(), front_cta()]
+os.environ.setdefault("ART", ASSETS)
+import advent_calendar as _calmod  # noqa
+fronts = [_calmod.card_front(os.environ.get("COVER_VERSION", "2")), front_howto()] + [front_day(d) for d in DAYS] + [front_names(), front_cta()]
 backs  = [back_logo(), back_logo()] + [back_day(d) for d in DAYS] + [back_logo(), back_cta()]
 while len(fronts) < 32:
     fronts.append(""); backs.append("")
@@ -80,7 +82,7 @@ pages = []
 COVER_VERSION = os.environ.get("COVER_VERSION", "2")
 import subprocess, re as _re
 _cal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cal.html")
-subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "calendar.py"), os.environ.get("ART", ASSETS), _cal, COVER_VERSION], check=True)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "advent_calendar.py"), os.environ.get("ART", ASSETS), _cal, COVER_VERSION], check=True)
 _c = open(_cal).read()
 CAL_CSS = _re.search(r"<style>(.*)</style>", _c, _re.S).group(1)
 pages.append(_re.search(r"<body>(.*)</body>", _c, _re.S).group(1))

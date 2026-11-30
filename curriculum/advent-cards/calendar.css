@@ -60,3 +60,40 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 .v3 .leaf.r { clip-path:polygon(0 0,100% 6%,100% 94%,0 100%); }
 .v3 .tag { position:absolute; left:50%; top:-0.13in; transform:translateX(-50%); min-width:0.34in; height:0.34in; padding:0 5px; border-radius:999px; background:var(--gold); color:var(--navy); font-family:Inter; font-weight:900; font-size:11.5pt; display:flex; align-items:center; justify-content:center; border:2px solid #17234a; z-index:3; }
 .v3 .big .tag { min-width:0.56in; height:0.56in; font-size:21pt; top:-0.2in; }
+
+/* ---------- card-size versions ---------- */
+.calcard { position:absolute; inset:0.11in; overflow:hidden; }
+.mini .ttl .t-kick { font-size:4.6pt; letter-spacing:.24em; }
+.mini .ttl .t-main { font-size:13.5pt; margin:2px 0 2px; }
+.mini .ttl .t-sub { font-size:7pt; }
+.mini .ttl .t-from { font-size:4.4pt; margin-top:3px; }
+.mini .ttl.dark { border-width:0.8px; }
+.mini .ttl.light { border-top-width:1.5px; border-bottom-width:1.5px; }
+.mini .foot { font-size:4.2pt; bottom:0.06in; }
+.mini.v1 .win { border-width:1.2px; }
+.mini.v1 .win.big { border-width:1.8px; }
+.mini.v1 .perf { inset:-2.5px; border-width:0.5px; }
+.mini.v1 .flap { top:-1px; bottom:-1px; }
+.mini.v1 .flap span { font-size:5.6pt; }
+.mini.v1 .big .flap span { font-size:10pt; }
+.mini.v2 .frame { inset:0.03in; border-width:0.04in; }
+.mini.v2 .frame::after { inset:0.025in; border-width:0.5pt; }
+.mini.v2 .perf2 { inset:-1.5px; border-width:0.5px; }
+.mini.v2 .fiber { inset:-1px; }
+.mini.v2 .hole { inset:1px; }
+.mini.v2 .num { min-width:0.13in; height:0.13in; font-size:5pt; left:1.5px; bottom:1.5px; padding:0 2px; border-width:0.6px; }
+.mini.v2 .big .num { min-width:0.24in; height:0.24in; font-size:9pt; left:3px; bottom:3px; }
+.mini.v2 .foot.dk { bottom:0.1in; }
+.mini.v3 .arch { border-width:1px; }
+.mini.v3 .big .arch { border-width:1.5px; }
+.mini.v3 .leaf { border-width:0.6px; }
+.mini.v3 .tag { min-width:0.13in; height:0.13in; font-size:5pt; top:-0.05in; padding:0 2px; border-width:0.8px; }
+.mini.v3 .big .tag { min-width:0.24in; height:0.24in; font-size:9pt; top:-0.09in; }
+.mini.v3 .sky i { width:1.5px; height:1.5px; }
+
+/* preview sheet */
+.pvpage { background:#fff; }
+.pvhead { position:absolute; top:0.45in; left:0; right:0; text-align:center; font-family:Inter; font-weight:800; font-size:12pt; color:var(--navy); text-transform:uppercase; letter-spacing:.06em; }
+.pvrow { position:absolute; top:1.3in; left:0; right:0; display:flex; justify-content:center; gap:0.6in; }
+.pvcell { position:relative; width:2.625in; height:4in; outline:0.5pt solid #b9b9b9; }
+.pvlab { text-align:center; font-family:Inter; font-weight:800; font-size:11pt; color:var(--navy); margin-top:10px; }
