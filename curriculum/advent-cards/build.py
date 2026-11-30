@@ -48,11 +48,11 @@ def front_cta():
 
 def back_howto():
     return '''<div class="cb howto-b"><div class="cb-head">How to use these cards</div>
-<div class="lab">1. Fold</div><div class="txt">Fold each day card in half on the dashed line, with the clue on the outside.</div>
-<div class="lab">2. Punch and hang</div><div class="txt">Punch the two circles through both layers. Hang the cards in order on a ribbon or ring.</div>
-<div class="lab">3. Guess</div><div class="txt">Each night, read the clue on the outside and let everyone guess.</div>
-<div class="lab">4. Lift and reveal</div><div class="txt">Lift the card open to see His name and the Scripture. Talk through the thought and Dig Deeper question.</div>
-<div class="lab">5. Do and pray</div><div class="txt">Flip to the back for today’s action and prayer.</div>
+<div class="lab">1. Guess</div><div class="txt">Lay the card front side down. A leader reads the clue on the back.</div>
+<div class="lab">2. Reveal</div><div class="txt">Turn the card over and read the Scripture.</div>
+<div class="lab">3. Talk</div><div class="txt">Share the thought and the Dig Deeper question.</div>
+<div class="lab">4. Do and pray</div><div class="txt">Try the action, then pray.</div>
+<div class="lab">All ages</div><div class="txt">Younger kids can guess and draw the name. Older kids can read, answer Dig Deeper, or lead the night. Busy night? Save the action for the weekend.</div>
 <div class="cb-foot">© 2026 Beyond the Manger</div></div>'''
 
 def back_logo():
@@ -70,9 +70,9 @@ def back_cta():
 os.environ.setdefault("ART", ASSETS)
 import advent_calendar as _calmod  # noqa
 _calmod.CARD_WH = (CW - 0.22, CH - 0.22)
-import reveal as _rv, fold as _fd
-fronts = [_rv.r2()] + [_fd.flat_B(n) for n in range(1, 26)] + [front_cta()]
-backs  = [back_howto()] + [_fd.flat_A(n) for n in range(1, 26)] + [back_cta()]
+import reveal as _rv
+fronts = [_rv.r2()] + [front_day(d) for d in DAYS] + [front_cta()]
+backs  = [back_howto()] + [back_day(d) for d in DAYS] + [back_cta()]
 assert len(fronts) == 27
 
 def cell(r, c, inner, cls=""):
@@ -103,7 +103,6 @@ pages.append(f'''<div class="page cover arch-cover"><div class="ac-sky"><i style
   <div class="ac-leaf r"><div class="ac-lperf"></div><div class="ac-pull"></div></div>
   <div class="ac-perf"></div>
   <div class="ac-arch"><img src="file://{ART_DIR}/l2_birth.jpg"></div>
-  <div class="ac-tag">25</div>
 </div>
 <div class="ac-panel"><div class="cv-kick">A family Advent</div><h1>25 Days<br>of Jesus</h1><div class="cv-sub">Knowing the One We Celebrate</div><div class="cv-rule"></div>
 <div class="cv-line">25 printable cards: one for each day, December 1 to 25</div>
@@ -119,15 +118,14 @@ pages.append('''<div class="page info"><div class="band"><div class="kick">25 Da
 <li>Print <b>pages 3 to 8 only</b>.</li>
 <li>Choose <b>Portrait</b> and <b>100% / Actual size</b>. Turn off “Fit to page.”</li>
 <li>Choose <b>two-sided, flip on long edge</b> (the usual setting).</li>
-<li><b>Test first:</b> print pages 3 to 4 on plain paper. Hold the sheet up to a window. Each Day 1 panel should sit right behind its matching Day 1 panel.</li>
+<li><b>Test first:</b> print pages 3 to 4 on plain paper. Hold the sheet up to a window. The Day 1 clue should sit right behind the Day 1 card, right side up.</li>
 </ol>
 <div class="fix"><b>Backs upside down, or behind the wrong card?</b> The printer flipped on the short edge. Change the setting to <b>long edge</b> and print the test again.</div></div>
-<div><h3>Cut, fold, and hang</h3><ol>
-<li>Cut along the thin gray lines. You’ll have 27 cards: a cover card with how-to steps on the back, 25 daily cards, and a Beyond the Manger card.</li>
-<li>Fold each daily card in half on the dashed line, clue on the outside.</li>
-<li>Punch the two circles through both layers, then hang the cards in order on a ribbon or ring.</li>
+<div><h3>Cutting the two-sided cards</h3><ol>
+<li>With the card fronts facing up, cut along the thin gray lines.</li>
+<li>You’ll have 27 cards: a cover card with how-to steps on the back, 25 daily cards, and a Beyond the Manger card.</li>
 </ol></div></div>
-<div class="use"><b>Each day:</b> read the clue on the outside and let everyone guess. Lift the card open to reveal His name, then flip it over for the action and prayer. An adult should handle any candles.</div>
+<div class="use"><b>Each day:</b> lay the card front side down, read the clue on the back, and let everyone guess. Then turn it over. An adult should handle any candles.</div>
 <div class="cta-strip"><div><div class="kick">Want to go deeper?</div><div class="cta-t">Beyond the Manger</div><div class="cta-s">A Detailed Look into the Story of the Promised King. Seven lessons through Matthew 1–2 and Luke 1–2.</div></div><div class="cta-r">''' + STORE + '''</div></div>
 <div class="legal">© 2026 Athena Bryan. Beyond the Manger. These cards are free to print for your own family, church, or class. Please don’t sell them or post the file elsewhere.</div>
 </div></div>''')
@@ -154,7 +152,7 @@ pages.append(f'''<div class="page cover"><div class="cv-art"><img src="file://{A
 
 if os.environ.get("TEST"):
     pages = [p.replace('Sheet 1 · front', 'TEST PRINT · print both pages: two-sided, flip on long edge').replace('Sheet 1 · back', 'TEST PRINT · back') for p in pages[2:4]]
-css = open(os.path.join(os.path.dirname(__file__), "cards.css")).read() + _rv.CSS + _fd.CSS + open(os.path.join(os.path.dirname(__file__), "cards.css")).read().split("/* FINAL */")[-1]
+css = open(os.path.join(os.path.dirname(__file__), "cards.css")).read() + _rv.CSS
 html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>25 Days of Jesus</title><base href="file://{os.path.dirname(os.path.abspath(__file__))}/"><style>{css}{CAL_CSS}</style></head><body>{"".join(pages)}</body></html>'
 open(OUT, "w").write(html)
 print(len(pages), "pages")
