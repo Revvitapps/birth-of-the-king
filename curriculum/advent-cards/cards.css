@@ -11,8 +11,8 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 .page:last-child { page-break-after:auto; }
 
 /* cut lines (front sheets) */
-.vl { position:absolute; top:0; bottom:0; width:0; border-left:0.5pt solid #b9b9b9; }
-.hl { position:absolute; left:0; right:0; height:0; border-top:0.5pt solid #b9b9b9; }
+.vl { position:absolute; top:0.12in; bottom:0.12in; width:0; border-left:0.5pt solid #b9b9b9; }
+.hl { position:absolute; left:0.12in; right:0.12in; height:0; border-top:0.5pt solid #b9b9b9; }
 .pnum { position:absolute; bottom:0.07in; right:0.3in; font-family:Inter; font-size:6.5pt; color:#9a9a9a; letter-spacing:.06em; text-transform:uppercase; }
 
 .cell { position:absolute; width:2.625in; height:4in; }
