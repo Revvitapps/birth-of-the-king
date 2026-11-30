@@ -121,12 +121,7 @@ pages.append('''<div class="page info"><div class="band"><div class="kick">25 Da
 <li><b>Test first:</b> print pages 3 to 4 on plain paper. Hold the sheet up to a window. The Day 1 clue should sit right behind the Day 1 card, right side up.</li>
 </ol>
 <div class="fix"><b>Backs upside down, or behind the wrong card?</b> The printer flipped on the short edge. Change the setting to <b>long edge</b> and print the test again.</div></div>
-<div><h3>No two-sided setting?</h3><ol>
-<li>Print page 3 only.</li>
-<li>Put that sheet back in the paper tray so the next page prints on the blank side. Every printer feeds a little differently, so try it on plain paper first.</li>
-<li>Print page 4, then repeat for pages 5 to 8, two pages at a time.</li>
-</ol>
-<h3>Cutting the two-sided cards</h3><ol>
+<div><h3>Cutting the two-sided cards</h3><ol>
 <li>With the card fronts facing up, cut along the thin gray lines.</li>
 <li>You’ll have 27 cards: a cover card with how-to steps on the back, 25 daily cards, and a Beyond the Manger card.</li>
 </ol></div></div>
