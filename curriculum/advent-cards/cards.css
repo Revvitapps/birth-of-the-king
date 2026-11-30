@@ -125,3 +125,6 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 .ac-panel { position:absolute; left:6.2in; right:0.6in; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; }
 .ac-panel h1 { font-family:Inter; font-weight:900; font-size:46pt; line-height:.95; margin:12px 0 12px; text-transform:uppercase; }
 .ac-foot { position:absolute; bottom:0.38in; right:0.6in; font-family:Inter; font-weight:700; font-size:8pt; letter-spacing:.18em; text-transform:uppercase; color:var(--goldsoft); }
+/* page 1: no number tag, no dashed lines (Matthew 2026-11-29) */
+.ac-tag, .ac-perf, .ac-lperf { display:none; }
+.ac-frame::after { display:none; }
