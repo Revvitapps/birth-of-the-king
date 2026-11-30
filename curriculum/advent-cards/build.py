@@ -85,7 +85,13 @@ _cal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cal.html")
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "advent_calendar.py"), os.environ.get("ART", ASSETS), _cal, COVER_VERSION], check=True)
 _c = open(_cal).read()
 CAL_CSS = _re.search(r"<style>(.*)</style>", _c, _re.S).group(1)
-pages.append(_re.search(r"<body>(.*)</body>", _c, _re.S).group(1))
+ART_DIR = os.environ.get("ART", ASSETS)
+pages.append(f'''<div class="page cover"><div class="cv-art"><img src="file://{ART_DIR}/l2_birth.jpg" style="object-position:50% 60%"></div>
+<div class="cv-panel"><div class="cv-kick">A family Advent</div><h1>25 Days<br>of Jesus</h1><div class="cv-sub">Knowing the One We Celebrate</div><div class="cv-rule"></div>
+<div class="cv-line">25 printable cards: one for each day, December 1 to 25</div>
+<div class="cv-line">A free companion to <b>Beyond the Manger</b></div>
+<div class="cv-free">Free for your family, church, or class. Please don’t sell.</div></div>
+<div class="cv-bot">© 2026 Beyond the Manger</div></div>''')
 
 # page 2 instructions
 pages.append('''<div class="page info"><div class="band"><div class="kick">25 Days of Jesus</div><h2>Download &amp; Print</h2><div class="gold"></div></div>
@@ -98,11 +104,10 @@ pages.append('''<div class="page info"><div class="band"><div class="kick">25 Da
 <li><b>Test first:</b> print pages 3 to 4 on plain paper. Hold the sheet up to a window. The Day 1 clue should sit right behind the Day 1 card, right side up.</li>
 </ol>
 <div class="fix"><b>Backs upside down, or behind the wrong card?</b> The printer flipped on the long edge. Change the setting to <b>short edge</b> and print the test again.</div></div>
-<div><h3>No two-sided printer?</h3><ol>
-<li>Print <b>pages 11 to 18 only</b>, one-sided, Landscape, 100%.</li>
-<li>Cut out each pair along the solid gray lines.</li>
-<li>Fold on the dotted line so the printing is on the outside.</li>
-<li>Glue the halves together. A glue stick works well.</li>
+<div><h3>No two-sided setting?</h3><ol>
+<li>Print page 3 only.</li>
+<li>Put that sheet back in the paper tray so the next page prints on the blank side. Every printer feeds a little differently, so try it on plain paper first.</li>
+<li>Print page 4, then repeat for pages 5 to 10, two pages at a time.</li>
 </ol>
 <h3>Cutting the two-sided cards</h3><ol>
 <li>With the card fronts facing up, cut along the thin gray lines.</li>
@@ -124,19 +129,6 @@ for s in range(4):
         b += cell(r, 3-c, backs[slot])   # mirrored for short-edge flip
     pages.append(f'<div class="page sheet">{f}<div class="pnum">Sheet {s+1} · front</div></div>')
     pages.append(f'<div class="page sheet">{b}<div class="pnum">Sheet {s+1} · back</div></div>')
-
-# pages 11-18 fold-and-glue (one-sided)
-pairs = [(fronts[i], backs[i]) for i in range(29)]
-FW = 2.625; FH = 4.0
-gx = (11 - 4*FW - 0.25)/2   # two pairs per row with 0.25 gutter
-gy = (8.5 - 2*FH - 0.2)/2
-for p in range(0, len(pairs), 4):
-    h = ""
-    for j, (fr, bk) in enumerate(pairs[p:p+4]):
-        r, c = divmod(j, 2)
-        x = gx + c*(2*FW + 0.25); y = gy + r*(FH + 0.2)
-        h += f'<div class="pair" style="left:{x}in;top:{y}in"><div class="cell" style="left:0;top:0">{fr}</div><div class="cell" style="left:{FW}in;top:0">{bk}</div><div class="fold"></div></div>'
-    pages.append(f'<div class="page sheet">{h}<div class="pnum">One-sided option · cut, fold, glue</div></div>')
 
 # final page: CTA
 pages.append(f'''<div class="page cover"><div class="cv-art"><img src="file://{ASSETS}/cover.jpg"></div>
