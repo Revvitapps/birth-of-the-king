@@ -60,7 +60,7 @@ def back_cta():
 # 32 slots on 4 sheets
 os.environ.setdefault("ART", ASSETS)
 import advent_calendar as _calmod  # noqa
-fronts = [_calmod.card_front(os.environ.get("COVER_VERSION", "2")), front_howto()] + [front_day(d) for d in DAYS] + [front_names(), front_cta()]
+fronts = [_calmod.card_front(os.environ.get("COVER_VERSION", "3")), front_howto()] + [front_day(d) for d in DAYS] + [front_names(), front_cta()]
 backs  = [back_logo(), back_logo()] + [back_day(d) for d in DAYS] + [back_logo(), back_cta()]
 while len(fronts) < 32:
     fronts.append(""); backs.append("")
@@ -79,7 +79,7 @@ def cutlines(filled):
 
 pages = []
 # page 1 cover: advent calendar (version chosen in COVER_VERSION)
-COVER_VERSION = os.environ.get("COVER_VERSION", "2")
+COVER_VERSION = os.environ.get("COVER_VERSION", "3")
 import subprocess, re as _re
 _cal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cal.html")
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "advent_calendar.py"), os.environ.get("ART", ASSETS), _cal, COVER_VERSION], check=True)

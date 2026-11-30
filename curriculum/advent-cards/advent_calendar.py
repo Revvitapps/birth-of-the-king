@@ -3,11 +3,32 @@ usage: calendar.py <art dir> <out.html> [versions e.g. 123]"""
 import sys, random, os
 
 ART = os.environ.get("ART") or (sys.argv[1] if len(sys.argv) > 1 else ""); OUT = sys.argv[2] if len(sys.argv) > 2 else ""; VERS = sys.argv[3] if len(sys.argv) > 3 else "123"
-# 25 paintings in story order; window 25 is the birth scene
-PICS = ["l1_open", "front", "l1_jesse", "l1_david", "l1_nazareth", "l1_wedding", "l1_angel", "l1_dream",
-        "l1_census", "l2_open", "l2_fall", "l2_tower", "l2_angels", "l2_lamb", "l2_shepherds", "l3_temple",
-        "l3_simeon", "l3_open", "l3_magi", "l3_star", "l3_herod", "l4_worship", "l4_gifts", "l5_flight",
-        "l2_birth"]
+# One painting per day, matched to that day's name of Jesus (window 25 is the birth scene)
+PICS = ["l1_dream",     # 1 Jesus: the angel tells Joseph to name Him Jesus
+        "l1_angel",     # 2 Immanuel: God with us, the angel comes to Mary
+        "l1_jesse",     # 3 Messiah: the promised shoot from Jesse's stump
+        "l2_angels",    # 4 Savior: angels announce Him to the shepherds
+        "l4_worship",   # 5 Lord: the wise men bow before Him
+        "l5_egypt",     # 6 Son of God: "Out of Egypt I called My Son"
+        "l1_census",    # 7 Son of Man: counted among ordinary people
+        "l2_lamb",      # 8 Lamb of God
+        "l1_open",      # 9 Word: the prophet writing God's Word
+        "l3_simeon",    # 10 Light of the World: Simeon's "a light to the Gentiles"
+        "l2_fall",      # 11 Bread of Life: Bethlehem, the "house of bread"
+        "l2_tower",     # 12 Good Shepherd: the flock at the watchtower
+        "l3_temple",    # 13 The Door: the temple gates
+        "l4_home",      # 14 The Way: the road home
+        "l3_magi",      # 15 Truth: the wise men searching the Scriptures and the stars
+        "l1_nazareth",  # 16 Life: everyday life in Nazareth
+        "l3_star",      # 17 Resurrection: sunrise on the road
+        "l2_shepherds", # 18 Prince of Peace: "on earth peace"
+        "l5_open",      # 19 Wonderful Counselor: the angel guides Joseph
+        "l3_open",      # 20 Mighty God: the One who made the stars
+        "front",        # 21 Everlasting Father: a father teaching his son
+        "l4_gifts",     # 22 King: gifts fit for a king
+        "l5_house",     # 23 Servant: serving at home
+        "l2_open",      # 24 Christ has come: the journey to Bethlehem (Luke 2)
+        "l2_birth"]     # 25 God gave His Son
 assert len(PICS) == 25
 
 class Geo: pass
@@ -22,6 +43,17 @@ def page_geo():
             if r in (1, 2) and c in (3, 4): continue
             g.slots.append(rect(c, r))
     g.mini = False; g.gap = G
+    return g
+def card_geo3():
+    g = Geo(); PW, PH = 2.405, 3.78; MX, TOP, BOT, G = 0.13, 0.8, 0.2, 0.05; COLS, ROWS = 5, 6
+    UW = (PW - 2*MX - (COLS-1)*G) / COLS; UH = (PH - TOP - BOT - (ROWS-1)*G) / ROWS
+    rect = lambda c, r, cw=1, rh=1: (MX + c*(UW+G), TOP + 0.06 + r*(UH+G), cw*UW + (cw-1)*G, rh*UH + (rh-1)*G)
+    g.title = (MX, 0.14, PW - 2*MX, TOP - 0.22); g.big = rect(1, 2, 3, 2); g.slots = []
+    for r in range(ROWS):
+        for c in range(COLS):
+            if r in (2, 3) and c in (1, 2, 3): continue
+            g.slots.append(rect(c, r))
+    g.mini = True; g.gap = G
     return g
 def card_geo():
     """fills one 2.625 x 4 in card cell, inset 0.11 in from the cut lines"""
@@ -101,8 +133,9 @@ def v2():
     h += win(*GEO.big, 25, True) + title_html("light")
     return h + '<div class="foot dk">© 2026 Beyond the Manger</div></div>'
 
-# ---------- Version 3: navy with arched double doors ----------
-def v3():
+# ---------- Version 3: navy with arched double doors, perforated pull lines ----------
+OPEN_UPTO = 30
+def v3(closed_after=None):
     r = random.Random(3)
     stars = "".join(f'<i style="left:{r.uniform(0,100):.1f}%;top:{r.uniform(0,100):.1f}%;opacity:{r.uniform(.25,.8):.2f};transform:scale({r.uniform(.4,1.1):.2f})"></i>' for _ in range(160))
     h = f'<div class="{WRAP} v3"><div class="sky">{stars}</div>'
@@ -110,22 +143,31 @@ def v3():
         dw = w*0.15
         sp = 0.01 if GEO.mini else 0.02
         w = w - 2*dw - 2*sp; x = x + dw + sp
-        inner = (f'<div class="arch"><img src="{img(n)}"></div>'
-                 f'<div class="leaf l" style="left:{-dw:.3f}in;width:{dw:.3f}in"></div>'
-                 f'<div class="leaf r" style="left:{w:.3f}in;width:{dw:.3f}in"></div>'
+        if closed_after is not None and n > closed_after:
+            # closed door: two leaves meeting in the middle, perforated outline, thumb notch
+            inner = (f'<div class="shut"><div class="seam"></div><div class="notch"></div>'
+                     f'<div class="shutnum">{n}</div></div><div class="perf3"></div>')
+            return box(x, y, w, hh, inner, ("big " if big else "") + "closed")
+        inner = (f'<div class="arch"><img src="{img(n)}"></div><div class="perf3"></div>'
+                 f'<div class="leaf l" style="left:{-dw:.3f}in;width:{dw:.3f}in"><div class="lperf"></div><div class="pull"></div></div>'
+                 f'<div class="leaf r" style="left:{w:.3f}in;width:{dw:.3f}in"><div class="lperf"></div><div class="pull"></div></div>'
                  f'<div class="tag">{n}</div>')
         return box(x, y, w, hh, inner, "big" if big else "")
     for (x, y, w, hh), n in zip(GEO.slots, order): h += win(x, y, w, hh, n)
     h += win(*GEO.big, 25, True) + title_html("dark")
     return h + '<div class="foot">© 2026 Beyond the Manger</div></div>'
 
+def v4():
+    """version 3 with only Days 1 to 5 opened, the rest still sealed"""
+    return v3(closed_after=5)
+
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calendar.css")).read()
 base = os.path.dirname(os.path.abspath(__file__))
-FUN = {"1": v1, "2": v2, "3": v3}
+FUN = {"1": v1, "2": v2, "3": v3, "4": v4}
 def card_front(v):
     """calendar version v as a card front (HTML fragment for a 2.625 x 4 in cell)"""
     global GEO, WRAP
-    GEO, WRAP = card_geo(), "calcard mini"
+    GEO, WRAP = (card_geo3() if v in "34" else card_geo()), "calcard mini"
     out = FUN[v](); GEO, WRAP = page_geo(), "page"
     return out
 WRAP = "page"

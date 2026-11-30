@@ -97,3 +97,33 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 .pvrow { position:absolute; top:1.3in; left:0; right:0; display:flex; justify-content:center; gap:0.6in; }
 .pvcell { position:relative; width:2.625in; height:4in; outline:0.5pt solid #b9b9b9; }
 .pvlab { text-align:center; font-family:Inter; font-weight:800; font-size:11pt; color:var(--navy); margin-top:10px; }
+
+/* ---------- V3 pull lines ---------- */
+.v3 .perf3 { position:absolute; inset:-4px; border:1.2px dashed rgba(239,226,191,.9); border-radius:50% 50% 6px 6px / 22% 22% 6px 6px; pointer-events:none; z-index:2; }
+.v3 .big .perf3 { border-radius:50% 50% 8px 8px / 26% 26% 8px 8px; inset:-5px; }
+.v3 .leaf { overflow:visible; }
+.v3 .lperf { position:absolute; top:6%; bottom:6%; width:0; border-left:1.1px dashed rgba(239,226,191,.8); }
+.v3 .leaf.l .lperf { left:3px; }
+.v3 .leaf.r .lperf { right:3px; }
+.v3 .pull { position:absolute; top:50%; width:0.12in; height:0.12in; margin-top:-0.06in; border-radius:50%; background:#121b3a; border:1px solid var(--gold); }
+.v3 .leaf.l .pull { left:-0.03in; }
+.v3 .leaf.r .pull { right:-0.03in; }
+.v3 .leaf { clip-path:none !important; border-radius:3px; }
+.v3 .leaf.l { transform:perspective(2in) rotateY(38deg); transform-origin:right center; }
+.v3 .leaf.r { transform:perspective(2in) rotateY(-38deg); transform-origin:left center; }
+.v3 .shut { position:absolute; inset:0; overflow:hidden; border-radius:50% 50% 4px 4px / 22% 22% 4px 4px; border:2.5px solid var(--gold); background:linear-gradient(90deg,var(--navy) 0 49.5%, var(--navy2) 50.5% 100%); }
+.v3 .big .shut { border-radius:50% 50% 6px 6px / 26% 26% 6px 6px; }
+.v3 .seam { position:absolute; left:50%; top:0; bottom:0; border-left:1.2px dashed var(--gold); }
+.v3 .notch { position:absolute; left:50%; top:58%; width:0.16in; height:0.16in; margin:-0.08in 0 0 -0.08in; border-radius:50%; background:#121b3a; border:1px solid var(--gold); }
+.v3 .shutnum { position:absolute; left:0; right:0; top:22%; text-align:center; font-family:Inter; font-weight:900; font-size:18pt; color:var(--gold); }
+.v3 .big .shutnum { font-size:40pt; top:18%; }
+.mini.v3 .perf3 { inset:-1.8px; border-width:0.5px; }
+.mini.v3 .lperf { border-left-width:0.5px; }
+.mini.v3 .leaf.l .lperf { left:1px; } .mini.v3 .leaf.r .lperf { right:1px; }
+.mini.v3 .pull { width:0.05in; height:0.05in; margin-top:-0.025in; border-width:0.5px; }
+.mini.v3 .leaf.l .pull { left:-0.015in; } .mini.v3 .leaf.r .pull { right:-0.015in; }
+.mini.v3 .shut { border-width:1px; }
+.mini.v3 .seam { border-left-width:0.5px; }
+.mini.v3 .notch { width:0.06in; height:0.06in; margin:-0.03in 0 0 -0.03in; border-width:0.5px; }
+.mini.v3 .shutnum { font-size:7pt; }
+.mini.v3 .big .shutnum { font-size:16pt; }
