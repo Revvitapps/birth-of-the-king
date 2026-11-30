@@ -1,4 +1,4 @@
-# Card text for "24 Days of Jesus". Wording kept from the original PDF except the
+# Card text for "25 Days of Jesus". Wording kept from the original PDF except the
 # fixes listed in the review (no "Christmas", Day 5 name, reference wraps).
 # Each day: (kicker, front title, reference, back header, guess, thought, dig, action, prayer)
 
@@ -147,7 +147,7 @@ DAYS = [
   "How many of His names can you say together?",
   "Ask: Why did Jesus come? What does His coming mean for us? What are we most thankful for?",
   "Pray together, thanking God for sending His Son."),
- ("December 25", "God Gave His Son", "John 3:16", "December 25 · The Gift",
+ ("Day 25", "God Gave His Son", "John 3:16", "Day 25 · The Gift",
   "<i>No clue today.</i> We celebrate Him!",
   "God loved the world, so He gave His Son. Because He first gave to us, we give to others.",
   "What makes God’s gift different from every other gift?",

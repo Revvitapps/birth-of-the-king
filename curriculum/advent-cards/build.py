@@ -1,4 +1,4 @@
-"""Build 24 Days of Jesus (Beyond the Manger edition) as HTML for Chromium PDF."""
+"""Build 25 Days of Jesus (Beyond the Manger edition) as HTML for Chromium PDF."""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from cards import DAYS, NAMES
@@ -25,7 +25,7 @@ def back_day(d):
 
 def front_cover():
     return f'''<div class="cf art"><img src="file://{ASSETS}/cover.jpg"><div class="art-shade"></div>
-<div class="art-text"><div class="cf-kick">A family Advent</div><div class="art-title">24 Days<br>of Jesus</div>
+<div class="art-text"><div class="cf-kick">A family Advent</div><div class="art-title">25 Days<br>of Jesus</div>
 <div class="art-sub">Knowing the One<br>We Celebrate</div></div></div>'''
 
 def front_howto():
@@ -47,7 +47,7 @@ def front_cta():
 <div class="art-sub">A Detailed Look into the Story<br>of the Promised King</div></div></div>'''
 
 def back_logo():
-    return f'<div class="cb logo">{STAR}<div class="logo-t">24 Days of Jesus</div><div class="logo-s">A free companion to<br><b>Beyond the Manger</b></div><div class="cb-foot">© 2026 Beyond the Manger</div></div>'
+    return f'<div class="cb logo">{STAR}<div class="logo-t">25 Days of Jesus</div><div class="logo-s">A free companion to<br><b>Beyond the Manger</b></div><div class="cb-foot">© 2026 Beyond the Manger</div></div>'
 
 def back_cta():
     return f'''<div class="cb"><div class="cb-head">Beyond the Manger</div>
@@ -76,16 +76,17 @@ def cutlines(filled):
     return s
 
 pages = []
-# page 1 cover
-pages.append(f'''<div class="page cover"><div class="cv-art"><img src="file://{ASSETS}/cover.jpg"></div>
-<div class="cv-panel"><div class="cv-kick">A family Advent</div><h1>24 Days<br>of Jesus</h1><div class="cv-sub">Knowing the One We Celebrate</div><div class="cv-rule"></div>
-<div class="cv-line">25 printable cards: one for each day, December 1 to 25</div>
-<div class="cv-line">A free companion to <b>Beyond the Manger</b></div>
-<div class="cv-free">Free for your family, church, or class. Please don’t sell.</div></div>
-<div class="cv-bot">© 2026 Beyond the Manger</div></div>''')
+# page 1 cover: advent calendar (version chosen in COVER_VERSION)
+COVER_VERSION = os.environ.get("COVER_VERSION", "2")
+import subprocess, re as _re
+_cal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cal.html")
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "calendar.py"), os.environ.get("ART", ASSETS), _cal, COVER_VERSION], check=True)
+_c = open(_cal).read()
+CAL_CSS = _re.search(r"<style>(.*)</style>", _c, _re.S).group(1)
+pages.append(_re.search(r"<body>(.*)</body>", _c, _re.S).group(1))
 
 # page 2 instructions
-pages.append('''<div class="page info"><div class="band"><div class="kick">24 Days of Jesus</div><h2>Download &amp; Print</h2><div class="gold"></div></div>
+pages.append('''<div class="page info"><div class="band"><div class="kick">25 Days of Jesus</div><h2>Download &amp; Print</h2><div class="gold"></div></div>
 <div class="info-body"><div class="two">
 <div><h3>Two-sided printer</h3><ol>
 <li>Use letter-size (8.5 × 11 in) cardstock.</li>
@@ -144,6 +145,6 @@ pages.append(f'''<div class="page cover"><div class="cv-art"><img src="file://{A
 <div class="cv-bot">© 2026 Beyond the Manger</div></div>''')
 
 css = open(os.path.join(os.path.dirname(__file__), "cards.css")).read()
-html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>24 Days of Jesus</title><base href="file://{os.path.dirname(os.path.abspath(__file__))}/"><style>{css}</style></head><body>{"".join(pages)}</body></html>'
+html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>25 Days of Jesus</title><base href="file://{os.path.dirname(os.path.abspath(__file__))}/"><style>{css}{CAL_CSS}</style></head><body>{"".join(pages)}</body></html>'
 open(OUT, "w").write(html)
 print(len(pages), "pages")

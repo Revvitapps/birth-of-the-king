@@ -1,0 +1,115 @@
+"""Advent calendar cover for 25 Days of Jesus: three versions, one page each.
+usage: calendar.py <art dir> <out.html> [versions e.g. 123]"""
+import sys, random, os
+
+ART = sys.argv[1]; OUT = sys.argv[2]; VERS = sys.argv[3] if len(sys.argv) > 3 else "123"
+# 25 paintings in story order; window 25 is the birth scene
+PICS = ["l1_open", "front", "l1_jesse", "l1_david", "l1_nazareth", "l1_wedding", "l1_angel", "l1_dream",
+        "l1_census", "l2_open", "l2_fall", "l2_tower", "l2_angels", "l2_lamb", "l2_shepherds", "l3_temple",
+        "l3_simeon", "l3_open", "l3_magi", "l3_star", "l3_herod", "l4_worship", "l4_gifts", "l5_flight",
+        "l2_birth"]
+assert len(PICS) == 25
+
+PW, PH = 11.0, 8.5
+MX, MY, G = 0.38, 0.38, 0.13
+COLS, ROWS = 8, 4
+UW = (PW - 2*MX - (COLS-1)*G) / COLS
+UH = (PH - 2*MY - (ROWS-1)*G) / ROWS
+
+def rect(c, r, cw=1, rh=1):
+    return (MX + c*(UW+G), MY + r*(UH+G), cw*UW + (cw-1)*G, rh*UH + (rh-1)*G)
+
+TITLE = rect(2, 0, 4, 1)
+BIG = rect(3, 1, 2, 2)
+slots = []
+for r in range(ROWS):
+    for c in range(COLS):
+        if r == 0 and 2 <= c <= 5: continue
+        if r in (1, 2) and c in (3, 4): continue
+        slots.append(rect(c, r))
+assert len(slots) == 24
+rng = random.Random(7)
+order = list(range(1, 25)); rng.shuffle(order)   # numbers scattered like a real calendar
+
+def img(n):
+    return f"file://{ART}/{PICS[n-1]}.jpg"
+
+def torn(seed, depth=3.2, step=2.6):
+    """jagged polygon (percent coords) for a torn-open hole"""
+    r = random.Random(seed); pts = []
+    def j(): return r.uniform(0.4, depth)
+    x = 0.0
+    while x < 100: pts.append((x, j())); x += r.uniform(step*0.6, step*1.4)
+    y = 0.0
+    while y < 100: pts.append((100-j()*0.8, y)); y += r.uniform(step*0.6, step*1.4)
+    x = 100.0
+    while x > 0: pts.append((x, 100-j())); x -= r.uniform(step*0.6, step*1.4)
+    y = 100.0
+    while y > 0: pts.append((j()*0.8, y)); y -= r.uniform(step*0.6, step*1.4)
+    return "polygon(" + ",".join(f"{a:.2f}% {b:.2f}%" for a, b in pts) + ")"
+
+def box(x, y, w, h, inner, cls="", extra=""):
+    return f'<div class="win {cls}" style="left:{x:.3f}in;top:{y:.3f}in;width:{w:.3f}in;height:{h:.3f}in;{extra}">{inner}</div>'
+
+STAR = '<svg viewBox="0 0 40 40" class="st"><path d="M20 0 L23.2 16.8 L40 20 L23.2 23.2 L20 40 L16.8 23.2 L0 20 L16.8 16.8 Z"/></svg>'
+
+def title_html(kind):
+    return f'''<div class="ttl {kind}" style="left:{TITLE[0]:.3f}in;top:{TITLE[1]:.3f}in;width:{TITLE[2]:.3f}in;height:{TITLE[3]:.3f}in">
+<div class="t-kick">A family Advent</div><div class="t-main">25 Days of Jesus</div>
+<div class="t-sub">Knowing the One We Celebrate</div><div class="t-from">A free companion to <b>Beyond the Manger</b></div></div>'''
+
+# ---------- Version 1: night sky, doors swung open ----------
+def v1():
+    h = f'<div class="page v1"><img class="bg" src="file://{ART}/cover.jpg"><div class="bgshade"></div>'
+    def win(x, y, w, hh, n, big=False):
+        side = "L" if (n % 2) else "R"
+        fw = w*0.24
+        w = w - fw - 0.03
+        if side == "L": x = x + fw + 0.03
+        # open door flap: parallelogram hinged on one side, showing the back of the door
+        if side == "L":
+            flap = f'<div class="flap" style="left:{-fw:.3f}in;width:{fw:.3f}in;clip-path:polygon(0 9%,100% 0,100% 100%,0 91%)"><span>{n}</span></div>'
+        else:
+            flap = f'<div class="flap" style="left:{w:.3f}in;width:{fw:.3f}in;clip-path:polygon(0 0,100% 9%,100% 91%,0 100%)"><span>{n}</span></div>'
+        inner = f'<div class="perf"></div><img src="{img(n)}">{flap}'
+        return box(x, y, w, hh, inner, "big" if big else "")
+    for (x, y, w, hh), n in zip(slots, order): h += win(x, y, w, hh, n)
+    h += win(*BIG, 25, True) + title_html("dark")
+    return h + '<div class="foot">© 2026 Beyond the Manger</div></div>'
+
+# ---------- Version 2: cream paper, torn open with peeled corner ----------
+def v2():
+    h = '<div class="page v2"><div class="frame"></div>'
+    def win(x, y, w, hh, n, big=False):
+        poly = torn(n*31 + 5)
+        curl = 0.55 if big else 0.36
+        inner = (f'<div class="perf2"></div><div class="fiber" style="clip-path:{torn(n*31+5, 4.6, 2.6)}"></div>'
+                 f'<div class="hole" style="clip-path:{poly}"><img src="{img(n)}"></div>'
+                 f'<div class="curl" style="width:{curl}in;height:{curl}in"></div>'
+                 f'<div class="num">{n}</div>')
+        return box(x, y, w, hh, inner, "big" if big else "")
+    for (x, y, w, hh), n in zip(slots, order): h += win(x, y, w, hh, n)
+    h += win(*BIG, 25, True) + title_html("light")
+    return h + '<div class="foot dk">© 2026 Beyond the Manger</div></div>'
+
+# ---------- Version 3: navy with arched double doors ----------
+def v3():
+    r = random.Random(3)
+    stars = "".join(f'<i style="left:{r.uniform(0,100):.1f}%;top:{r.uniform(0,100):.1f}%;opacity:{r.uniform(.25,.8):.2f};transform:scale({r.uniform(.4,1.1):.2f})"></i>' for _ in range(160))
+    h = f'<div class="page v3"><div class="sky">{stars}</div>'
+    def win(x, y, w, hh, n, big=False):
+        dw = w*0.15
+        w = w - 2*dw - 0.04; x = x + dw + 0.02
+        inner = (f'<div class="arch"><img src="{img(n)}"></div>'
+                 f'<div class="leaf l" style="left:{-dw:.3f}in;width:{dw:.3f}in"></div>'
+                 f'<div class="leaf r" style="left:{w:.3f}in;width:{dw:.3f}in"></div>'
+                 f'<div class="tag">{n}</div>')
+        return box(x, y, w, hh, inner, "big" if big else "")
+    for (x, y, w, hh), n in zip(slots, order): h += win(x, y, w, hh, n)
+    h += win(*BIG, 25, True) + title_html("dark")
+    return h + '<div class="foot">© 2026 Beyond the Manger</div></div>'
+
+CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calendar.css")).read()
+pages = "".join({"1": v1, "2": v2, "3": v3}[v]() for v in VERS)
+base = os.path.dirname(os.path.abspath(__file__))
+open(OUT, "w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>25 Days of Jesus</title><base href="file://{base}/"><style>{CSS}</style></head><body>{pages}</body></html>')
