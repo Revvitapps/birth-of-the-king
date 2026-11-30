@@ -103,3 +103,25 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 .cta-s { font-style:italic; font-size:9.5pt; color:#e9e6dd; }
 .cta-r { font-family:Inter; font-weight:800; font-size:9pt; text-transform:uppercase; letter-spacing:.04em; color:var(--goldsoft); border:1.5px solid var(--gold); padding:7px 10px; white-space:nowrap; }
 .legal { margin-top:8px; font-size:8pt; color:#666; }
+
+/* page 1: arched advent doorway cover */
+.arch-cover { background:#17234a; color:#fff; }
+.ac-sky { position:absolute; inset:0; }
+.ac-sky i { position:absolute; width:3px; height:3px; border-radius:50%; background:var(--goldsoft); }
+.ac-frame { position:absolute; inset:0.22in; border:0.06in solid var(--gold); }
+.ac-frame::after { content:""; position:absolute; inset:0.07in; border:1.2px dashed rgba(239,226,191,.75); }
+.ac-door { position:absolute; left:1.35in; top:0.75in; width:3.55in; height:7in; }
+.ac-arch { position:absolute; inset:0; overflow:hidden; border-radius:50% 50% 8px 8px / 26% 26% 8px 8px; border:0.07in solid var(--gold); background:#000; }
+.ac-arch img { width:100%; height:100%; object-fit:cover; object-position:42% 60%; }
+.ac-perf { position:absolute; inset:-0.11in; border:1.6px dashed rgba(239,226,191,.9); border-radius:50% 50% 12px 12px / 26% 26% 12px 12px; }
+.ac-leaf { position:absolute; top:1.3in; bottom:0; width:0.85in; background:linear-gradient(90deg,var(--navy2),var(--navy)); border:2px solid var(--gold); border-radius:4px; }
+.ac-leaf.l { left:-0.95in; transform:perspective(6in) rotateY(38deg); transform-origin:right center; }
+.ac-leaf.r { right:-0.95in; transform:perspective(6in) rotateY(-38deg); transform-origin:left center; }
+.ac-lperf { position:absolute; top:5%; bottom:5%; width:0; border-left:1.4px dashed rgba(239,226,191,.8); }
+.ac-leaf.l .ac-lperf { left:6px; } .ac-leaf.r .ac-lperf { right:6px; }
+.ac-pull { position:absolute; top:50%; width:0.3in; height:0.3in; margin-top:-0.15in; border-radius:50%; background:#121b3a; border:2px solid var(--gold); }
+.ac-leaf.l .ac-pull { left:-0.08in; } .ac-leaf.r .ac-pull { right:-0.08in; }
+.ac-tag { position:absolute; left:50%; top:-0.42in; transform:translateX(-50%); width:0.84in; height:0.84in; border-radius:50%; background:var(--gold); color:var(--navy); font-family:Inter; font-weight:900; font-size:30pt; display:flex; align-items:center; justify-content:center; border:4px solid #17234a; }
+.ac-panel { position:absolute; left:6.2in; right:0.6in; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; }
+.ac-panel h1 { font-family:Inter; font-weight:900; font-size:46pt; line-height:.95; margin:12px 0 12px; text-transform:uppercase; }
+.ac-foot { position:absolute; bottom:0.38in; right:0.6in; font-family:Inter; font-weight:700; font-size:8pt; letter-spacing:.18em; text-transform:uppercase; color:var(--goldsoft); }
