@@ -46,8 +46,9 @@ def page_geo():
             g.slots.append(rect(c, r))
     g.mini = False; g.gap = G
     return g
+CARD_WH = (2.405, 3.78)
 def card_geo3():
-    g = Geo(); PW, PH = 2.405, 3.78; MX, TOP, BOT, G = 0.13, 0.8, 0.2, 0.05; COLS, ROWS = 5, 6
+    g = Geo(); PW, PH = CARD_WH; MX, TOP, BOT, G = 0.13, 0.8, 0.2, 0.05; COLS, ROWS = 5, 6
     UW = (PW - 2*MX - (COLS-1)*G) / COLS; UH = (PH - TOP - BOT - (ROWS-1)*G) / ROWS
     rect = lambda c, r, cw=1, rh=1: (MX + c*(UW+G), TOP + 0.06 + r*(UH+G), cw*UW + (cw-1)*G, rh*UH + (rh-1)*G)
     g.title = (MX, 0.14, PW - 2*MX, TOP - 0.22); g.big = rect(1, 2, 3, 2); g.slots = []

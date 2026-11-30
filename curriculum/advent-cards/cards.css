@@ -15,7 +15,7 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 .hl { position:absolute; left:0.12in; right:0.12in; height:0; border-top:0.5pt solid #b9b9b9; }
 .pnum { position:absolute; bottom:0.07in; right:0.3in; font-family:Inter; font-size:6.5pt; color:#9a9a9a; letter-spacing:.06em; text-transform:uppercase; }
 
-.cell { position:absolute; width:2.625in; height:4in; }
+.cell { position:absolute; width:2.6667in; height:3.5in; }
 .star { width:0.34in; height:0.34in; display:block; margin:0 auto; }
 
 /* card front */
@@ -128,3 +128,11 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 /* page 1: no number tag, no dashed lines (Matthew 2026-11-29) */
 .ac-tag, .ac-perf, .ac-lperf { display:none; }
 .ac-frame::after { display:none; }
+
+@page sheet { size: 8.5in 11in; margin: 0; }
+.page.sheet { page: sheet; width:8.5in; height:11in; }
+.cb.howto-b .lab { margin-top:9px; }
+.sheet .cb { inset:0.16in; }
+.sheet .cb .txt { font-size:8.9pt; line-height:1.22; }
+.sheet .cb .lab { margin-top:6px; }
+.sheet .cb-head { font-size:9.2pt; }

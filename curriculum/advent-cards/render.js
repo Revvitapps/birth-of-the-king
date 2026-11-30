@@ -7,6 +7,6 @@ const { chromium } = require('playwright');
   const over = await p.evaluate(() => [...document.querySelectorAll('.cb,.cf,.cv-panel,.info-body')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map(e => (e.querySelector('.cb-head,.cf-title,.cf-top')||e).textContent.slice(0,40) + ' ' + e.scrollHeight + '/' + e.clientHeight));
   console.log('overflow:', JSON.stringify(over));
   const fonts = await p.evaluate(() => [...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family));
-  await p.pdf({ path: pdf, width: '11in', height: '8.5in', printBackground: true, tagged: true, outline: false });
+  await p.pdf({ path: pdf, width: '11in', height: '8.5in', printBackground: true, tagged: true, preferCSSPageSize: true, outline: false });
   await b.close();
 })();

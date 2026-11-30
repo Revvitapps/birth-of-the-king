@@ -7,8 +7,8 @@ ASSETS = sys.argv[1]          # folder with cover.jpg, fhk_logo.png
 OUT = sys.argv[2]
 STORE = "Search “Beyond the Manger” on Etsy"
 
-# grid: 11 x 8.5 landscape, 0.25in margins, 4 x 2 cells of 2.625 x 4.0
-M, CW, CH = 0.25, 2.625, 4.0
+# card sheets: 8.5 x 11 portrait, 0.25in margins, 3 x 3 cells of 2.667 x 3.5
+M, CW, CH = 0.25, 8.0/3, 3.5
 STAR = '<svg class="star" viewBox="0 0 40 40"><path d="M20 0 L23.2 16.8 L40 20 L23.2 23.2 L20 40 L16.8 23.2 L0 20 L16.8 16.8 Z" fill="#c9a24a"/></svg>'
 
 def front_day(d):
@@ -46,6 +46,15 @@ def front_cta():
 <div class="art-text"><div class="cf-kick">Go deeper</div><div class="art-title bm">Beyond<br>the Manger</div>
 <div class="art-sub">A Detailed Look into the Story<br>of the Promised King</div></div></div>'''
 
+def back_howto():
+    return '''<div class="cb howto-b"><div class="cb-head">How to use these cards</div>
+<div class="lab">1. Guess</div><div class="txt">Lay the card front side down. A leader reads the clue on the back.</div>
+<div class="lab">2. Reveal</div><div class="txt">Turn the card over and read the Scripture.</div>
+<div class="lab">3. Talk</div><div class="txt">Share the thought and the Dig Deeper question.</div>
+<div class="lab">4. Do and pray</div><div class="txt">Try the action, then pray.</div>
+<div class="lab">All ages</div><div class="txt">Younger kids can guess and draw the name. Older kids can read, answer Dig Deeper, or lead the night. Busy night? Save the action for the weekend.</div>
+<div class="cb-foot">© 2026 Beyond the Manger</div></div>'''
+
 def back_logo():
     return f'<div class="cb logo">{STAR}<div class="logo-t">25 Days of Jesus</div><div class="logo-s">A free companion to<br><b>Beyond the Manger</b></div><div class="cb-foot">© 2026 Beyond the Manger</div></div>'
 
@@ -57,13 +66,13 @@ def back_cta():
 <div class="lab">Where to find it</div><div class="txt"><b>{STORE}</b></div>
 <div class="cb-foot">© 2026 Beyond the Manger</div></div>'''
 
-# 32 slots on 4 sheets
+# 27 cards on 3 sheets: cover card (how-to on back), 25 days, Beyond the Manger card
 os.environ.setdefault("ART", ASSETS)
 import advent_calendar as _calmod  # noqa
-fronts = [_calmod.card_front(os.environ.get("COVER_VERSION", "3")), front_howto()] + [front_day(d) for d in DAYS] + [front_names(), front_cta()]
-backs  = [back_logo(), back_logo()] + [back_day(d) for d in DAYS] + [back_logo(), back_cta()]
-while len(fronts) < 32:
-    fronts.append(""); backs.append("")
+_calmod.CARD_WH = (CW - 0.22, CH - 0.22)
+fronts = [_calmod.card_front(os.environ.get("COVER_VERSION", "3"))] + [front_day(d) for d in DAYS] + [front_cta()]
+backs  = [back_howto()] + [back_day(d) for d in DAYS] + [back_cta()]
+assert len(fronts) == 27
 
 def cell(r, c, inner, cls=""):
     x, y = M + c*CW, M + r*CH
@@ -71,9 +80,9 @@ def cell(r, c, inner, cls=""):
 
 def cutlines(filled):
     s = ""
-    for k in range(5):
+    for k in range(4):
         s += f'<div class="vl" style="left:{M+k*CW}in"></div>'
-    for k in range(3):
+    for k in range(4):
         s += f'<div class="hl" style="top:{M+k*CH}in"></div>'
     return s
 
@@ -106,20 +115,20 @@ pages.append('''<div class="page info"><div class="band"><div class="kick">25 Da
 <div class="info-body"><div class="two">
 <div><h3>Two-sided printer</h3><ol>
 <li>Use letter-size (8.5 × 11 in) cardstock.</li>
-<li>Print <b>pages 3 to 10 only</b>.</li>
-<li>Choose <b>Landscape</b> and <b>100% / Actual size</b>. Turn off “Fit to page.”</li>
-<li>Choose <b>two-sided, flip on short edge</b>.</li>
+<li>Print <b>pages 3 to 8 only</b>.</li>
+<li>Choose <b>Portrait</b> and <b>100% / Actual size</b>. Turn off “Fit to page.”</li>
+<li>Choose <b>two-sided, flip on long edge</b> (the usual setting).</li>
 <li><b>Test first:</b> print pages 3 to 4 on plain paper. Hold the sheet up to a window. The Day 1 clue should sit right behind the Day 1 card, right side up.</li>
 </ol>
-<div class="fix"><b>Backs upside down, or behind the wrong card?</b> The printer flipped on the long edge. Change the setting to <b>short edge</b> and print the test again.</div></div>
+<div class="fix"><b>Backs upside down, or behind the wrong card?</b> The printer flipped on the short edge. Change the setting to <b>long edge</b> and print the test again.</div></div>
 <div><h3>No two-sided setting?</h3><ol>
 <li>Print page 3 only.</li>
 <li>Put that sheet back in the paper tray so the next page prints on the blank side. Every printer feeds a little differently, so try it on plain paper first.</li>
-<li>Print page 4, then repeat for pages 5 to 10, two pages at a time.</li>
+<li>Print page 4, then repeat for pages 5 to 8, two pages at a time.</li>
 </ol>
 <h3>Cutting the two-sided cards</h3><ol>
 <li>With the card fronts facing up, cut along the thin gray lines.</li>
-<li>You’ll have 25 daily cards, a cover card, a how-to card, a names card, and a bonus card.</li>
+<li>You’ll have 27 cards: a cover card with how-to steps on the back, 25 daily cards, and a Beyond the Manger card.</li>
 </ol></div></div>
 <div class="use"><b>Each day:</b> lay the card front side down, read the clue on the back, and let everyone guess. Then turn it over. An adult should handle any candles.</div>
 <div class="cta-strip"><div><div class="kick">Want to go deeper?</div><div class="cta-t">Beyond the Manger</div><div class="cta-s">A Detailed Look into the Story of the Promised King. Seven lessons through Matthew 1–2 and Luke 1–2.</div></div><div class="cta-r">''' + STORE + '''</div></div>
@@ -127,14 +136,14 @@ pages.append('''<div class="page info"><div class="band"><div class="kick">25 Da
 </div></div>''')
 
 # pages 3-10 duplex sheets
-for s in range(4):
+for s in range(3):
     f = cutlines(True)
     b = ""
-    for i in range(8):
-        r, c = divmod(i, 4)
-        slot = s*8 + i
+    for i in range(9):
+        r, c = divmod(i, 3)
+        slot = s*9 + i
         f += cell(r, c, fronts[slot])
-        b += cell(r, 3-c, backs[slot])   # mirrored for short-edge flip
+        b += cell(r, 2-c, backs[slot])   # mirrored for long-edge flip (portrait)
     pages.append(f'<div class="page sheet">{f}<div class="pnum">Sheet {s+1} · front</div></div>')
     pages.append(f'<div class="page sheet">{b}<div class="pnum">Sheet {s+1} · back</div></div>')
 
