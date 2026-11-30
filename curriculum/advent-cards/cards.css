@@ -37,7 +37,6 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 /* art cards */
 .cf.art { padding:0; background:var(--navy); }
 .cf.art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 0; }
-.art-shade { position:absolute; inset:0; background:linear-gradient(180deg, #1e2e5b 0%, #1c2b56 45%, rgba(31,47,92,0) 70%); }
 .art-text { position:absolute; top:0.32in; left:0; right:0; text-align:center; color:#fff; z-index:1; }
 .cf-kick { font-family:Inter; font-weight:700; font-size:6.8pt; letter-spacing:.26em; text-transform:uppercase; color:var(--goldsoft); }
 .art-title { font-family:Inter; font-weight:900; font-size:21pt; line-height:.98; text-transform:uppercase; margin:6px 0 6px; }
@@ -147,7 +146,6 @@ body { font-family: Caladea, serif; color: var(--ink); -webkit-print-color-adjus
 .pg-num { position:absolute; left:0; right:0; top:30%; text-align:center; font-family:Inter; font-weight:900; font-size:40pt; color:#c9a24a; }
 .pg-knob { position:absolute; right:10%; top:55%; width:0.17in; height:0.17in; border-radius:50%; background:#c9a24a; }
 .pg-sill { position:absolute; left:-0.25in; right:-0.25in; top:100%; height:0.09in; background:#c9a24a; z-index:3; }
-.pg-beam { position:absolute; left:0.8in; right:-0.1in; top:100%; height:0.9in; background:linear-gradient(180deg,#e6cf8c,#17234a); clip-path:polygon(8% 0,100% 0,118% 100%,-25% 100%); }
 .sheet .flat { outline:none; width:100%; height:100%; }
 .sheet .rv { inset:0.11in; }
 .sheet .flat { background:transparent; }

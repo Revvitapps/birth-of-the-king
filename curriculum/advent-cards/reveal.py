@@ -36,11 +36,10 @@ def r1():
 # 2 ---- one big door standing ajar, light spilling out
 def r2():
     return f'''<div class="rv r2">{sky(5)}{title()}
-<div class="d2">
-  <div class="d2-beam"></div>
-  <div class="d2-arch"><img src="{BIRTH}"><div class="d2-shade"></div></div>
-  <div class="d2-leaf"><div class="pan p1"></div><div class="pan p2"></div><div class="d2-num">25</div><div class="d2-knob"></div></div>
-  <div class="d2-frame"></div><div class="d2-sill"></div>
+<div class="d2 clean">
+  <div class="c-leaf l"></div><div class="c-leaf r"></div>
+  <div class="d2-arch"><img src="{BIRTH}"></div>
+  <div class="d2-frame"></div>
 </div>{FOOT}</div>'''
 
 # 3 ---- 25 numbered stars on a path to Bethlehem
@@ -104,10 +103,14 @@ CSS = r'''
 .d2-leaf { position:absolute; left:0; top:0; bottom:0; width:100%; transform-origin:left center; transform:perspective(2.4in) rotateY(58deg); background:linear-gradient(90deg,#24366b,#1f2f5c); border:1px solid #c9a24a; border-radius:50% 50% 0 0 / 30% 30% 0 0; z-index:2; }
 .pan { position:absolute; left:16%; right:16%; border:0.8px solid #c9a24a; border-radius:2px; }
 .pan.p1 { top:22%; height:30%; border-radius:40% 40% 2px 2px / 25% 25% 2px 2px; } .pan.p2 { top:58%; height:32%; }
-.d2-num { position:absolute; left:0; right:0; top:30%; text-align:center; font-family:Inter; font-weight:900; font-size:15pt; color:#c9a24a; }
 .d2-knob { position:absolute; right:10%; top:55%; width:0.07in; height:0.07in; border-radius:50%; background:#c9a24a; }
-.d2-beam { position:absolute; left:0.3in; right:-0.05in; top:100%; height:0.3in; background:linear-gradient(180deg,#e6cf8c,#17234a); clip-path:polygon(8% 0,100% 0,118% 100%,-25% 100%); z-index:0; }
 .d2-sill { position:absolute; left:-0.08in; right:-0.08in; top:100%; height:0.035in; background:#c9a24a; z-index:3; }
+.d2.clean { left:0.62in; width:1.2in; top:1.0in; height:1.95in; }
+.d2.clean .d2-frame { border-bottom:0.05in solid #c9a24a; bottom:-0.05in; border-radius:50% 50% 2px 2px / 30% 30% 2px 2px; }
+.d2.clean .d2-arch { border-radius:50% 50% 0 0 / 30% 30% 0 0; }
+.c-leaf { position:absolute; top:0.4in; bottom:0; width:0.32in; background:linear-gradient(90deg,#2b3f78,#1f2f5c); border:0.8px solid #c9a24a; border-radius:2px; }
+.c-leaf.l { left:-0.36in; transform:perspective(1.8in) rotateY(38deg); transform-origin:right center; }
+.c-leaf.r { right:-0.36in; transform:perspective(1.8in) rotateY(-38deg); transform-origin:left center; }
 /* r3 */
 .path3 { position:absolute; left:0; top:0; width:2.447in; height:3.28in; }
 .s3 { position:absolute; width:0.2in; height:0.2in; border-radius:50%; background:#c9a24a; border:1px solid #f2d27a; box-shadow:0 0 0 1.5px #17234a; }
