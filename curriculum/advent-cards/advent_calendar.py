@@ -32,6 +32,8 @@ PICS = ["l1_dream",     # 1 Jesus: the angel tells Joseph to name Him Jesus
 assert len(PICS) == 25
 
 class Geo: pass
+def _starcol(a):
+    return '#%02x%02x%02x' % tuple(round(f*a+b*(1-a)) for f, b in zip((239,226,191),(23,35,74)))
 def page_geo():
     g = Geo(); PW, PH = 11.0, 8.5; MX, MY, G = 0.38, 0.38, 0.13; COLS, ROWS = 8, 4
     UW = (PW - 2*MX - (COLS-1)*G) / COLS; UH = (PH - 2*MY - (ROWS-1)*G) / ROWS
@@ -137,7 +139,7 @@ def v2():
 OPEN_UPTO = 30
 def v3(closed_after=None):
     r = random.Random(3)
-    stars = "".join(f'<i style="left:{r.uniform(0,100):.1f}%;top:{r.uniform(0,100):.1f}%;opacity:{r.uniform(.25,.8):.2f};transform:scale({r.uniform(.4,1.1):.2f})"></i>' for _ in range(160))
+    stars = "".join(f'<i style="left:{r.uniform(0,100):.1f}%;top:{r.uniform(0,100):.1f}%;background:{_starcol(r.uniform(.25,.8))};transform:scale({r.uniform(.4,1.1):.2f})"></i>' for _ in range(160))
     h = f'<div class="{WRAP} v3"><div class="sky">{stars}</div>'
     def win(x, y, w, hh, n, big=False):
         dw = w*0.15

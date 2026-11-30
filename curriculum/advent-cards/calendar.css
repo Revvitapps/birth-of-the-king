@@ -21,7 +21,7 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 .t-sub { font-style:italic; font-size:12.5pt; }
 .t-from { font-family:Inter; font-size:7.5pt; letter-spacing:.06em; margin-top:7px; text-transform:uppercase; }
 .t-from b { font-weight:800; }
-.ttl.dark { color:#fff; background:rgba(31,47,92,.9); border:1.5px solid var(--gold); }
+.ttl.dark { color:#fff; background:#1f2f5c; border:1.5px solid var(--gold); }
 .ttl.dark .t-kick, .ttl.dark .t-from { color:var(--goldsoft); }
 .ttl.light { color:var(--navy); background:var(--cream); border-top:3px solid var(--gold); border-bottom:3px solid var(--gold); }
 .ttl.light .t-kick, .ttl.light .t-from { color:var(--golddk); }
@@ -29,10 +29,10 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 /* ---------- V1 night sky ---------- */
 .v1 { background:var(--navy); }
 .v1 .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
-.v1 .bgshade { position:absolute; inset:0; background:rgba(16,24,52,.45); }
+.v1 .bgshade { display:none; }
 .v1 .win { border:3px solid var(--cream); background:var(--cream); }
 .v1 .win.big { border-width:4px; }
-.v1 .perf { position:absolute; inset:-7px; border:1.2px dashed rgba(239,226,191,.85); }
+.v1 .perf { position:absolute; inset:-7px; border:1.2px dashed #cfc5ad; }
 .v1 .flap { position:absolute; top:-3px; bottom:-3px; background:linear-gradient(90deg,#e9e0c8,#f6f0e0); display:flex; align-items:center; justify-content:center; z-index:2; }
 .v1 .flap span { font-family:Inter; font-weight:900; font-size:14pt; color:var(--navy); }
 .v1 .big .flap span { font-size:26pt; }
@@ -41,7 +41,7 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 .v2 { background:var(--cream); }
 .v2 .frame { position:absolute; inset:0.12in; border:0.07in solid var(--navy); }
 .v2 .frame::after { content:""; position:absolute; inset:0.05in; border:0.8pt solid var(--gold); }
-.v2 .perf2 { position:absolute; inset:-3px; border:1.1px dashed rgba(31,47,92,.45); }
+.v2 .perf2 { position:absolute; inset:-3px; border:1.1px dashed #989eae; }
 .v2 .fiber { position:absolute; inset:-2px; background:#ffffff; }
 .v2 .fiber { outline:0; }
 .v2 .hole { position:absolute; inset:2px; overflow:hidden; }
@@ -99,10 +99,10 @@ body { -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:C
 .pvlab { text-align:center; font-family:Inter; font-weight:800; font-size:11pt; color:var(--navy); margin-top:10px; }
 
 /* ---------- V3 pull lines ---------- */
-.v3 .perf3 { position:absolute; inset:-4px; border:1.2px dashed rgba(239,226,191,.9); border-radius:50% 50% 6px 6px / 22% 22% 6px 6px; pointer-events:none; z-index:2; }
+.v3 .perf3 { position:absolute; inset:-4px; border:1.2px dashed #d9cfb3; border-radius:50% 50% 6px 6px / 22% 22% 6px 6px; pointer-events:none; z-index:2; }
 .v3 .big .perf3 { border-radius:50% 50% 8px 8px / 26% 26% 8px 8px; inset:-5px; }
 .v3 .leaf { overflow:visible; }
-.v3 .lperf { position:absolute; top:6%; bottom:6%; width:0; border-left:1.1px dashed rgba(239,226,191,.8); }
+.v3 .lperf { position:absolute; top:6%; bottom:6%; width:0; border-left:1.1px dashed #c4bca8; }
 .v3 .leaf.l .lperf { left:3px; }
 .v3 .leaf.r .lperf { right:3px; }
 .v3 .pull { position:absolute; top:50%; width:0.12in; height:0.12in; margin-top:-0.06in; border-radius:50%; background:#121b3a; border:1px solid var(--gold); }
