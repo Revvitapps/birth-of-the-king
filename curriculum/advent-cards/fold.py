@@ -2,7 +2,10 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards import DAYS
-import build_parts as BP
+try:
+    import build_parts as BP
+except Exception:
+    BP = None
 CW, CH = 8.0/3, 3.5
 PH = CH/2
 STAR = '<svg class="pstar" viewBox="0 0 40 40"><path d="M20 0 L23.2 16.8 L40 20 L23.2 23.2 L20 40 L16.8 23.2 L0 20 L16.8 16.8 Z"/></svg>'
